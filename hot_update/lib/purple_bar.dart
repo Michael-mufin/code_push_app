@@ -7,11 +7,11 @@ Widget scaffoldUpdate(
   return Scaffold(
     appBar: AppBar(
       title: const Text("Discover"),
-      backgroundColor: Colors.pink,
+      backgroundColor: Colors.teal,
       actions: const [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 8),
-          child: Icon(Icons.person_outline),
+          child: Icon(Icons.person_outline, color: Colors.white),
         )
       ],
     ),
