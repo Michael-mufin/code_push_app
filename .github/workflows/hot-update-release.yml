@@ -1,0 +1,70 @@
+name: Hot Update Release
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: # Allow manual triggering
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        flutter-version: '3.24.0'
+        channel: 'stable'
+        
+    - name: Setup Dart
+      uses: dart-lang/setup-dart@v1
+      with:
+        sdk: stable
+        
+    - name: Get dependencies
+      run: |
+        cd hot_update
+        flutter pub get
+        
+    - name: Install dart_eval CLI
+      run: |
+        dart pub global activate dart_eval_cli
+        
+    - name: Compile hot update
+      run: |
+        cd hot_update
+        dart_eval compile -o ../assets/hot_update.evc lib/
+        
+    - name: Verify compilation
+      run: |
+        ls -la assets/hot_update.evc
+        file assets/hot_update.evc
+        
+    - name: Create Release
+      uses: softprops/action-gh-release@v1
+      with:
+        tag_name: hot-update-${{ github.run_number }}
+        name: Hot Update ${{ github.run_number }}
+        body: |
+          ## Hot Update Release
+          
+          This release contains the compiled hot update file for the Flutter app.
+          
+          **Changes in this release:**
+          - Compiled from commit: ${{ github.sha }}
+          - Triggered by: ${{ github.actor }}
+          - Date: ${{ github.event.head_commit.timestamp }}
+          
+          ### Files included:
+          - `hot_update.evc` - The compiled hot update file
+          
+          ### Installation:
+          The app will automatically download and apply this update when it checks for updates.
+        files: assets/hot_update.evc
+        draft: false
+        prerelease: false
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -10,8 +10,6 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  final String version = '1.0.0';
-
   @override
   Widget build(BuildContext context) {
     // Load a potential hot-swap update to be used by our app. If the URI responds with
@@ -19,7 +17,7 @@ class MyApp extends StatelessWidget {
     return HotSwapLoader(
       // Updates can be loaded from the network using http:// and https://,
       // or from local files/Flutter assets using file:// and asset:// respectively.
-      uri: 'https://github.com/Michael-mufin/code_push_app/blob/main/assets/hot_update$version.evc',
+      uri: 'https://api.allorigins.win/raw?url=https://github.com/Michael-mufin/code_push_app/releases/download/h_u/hot_update.evc',
       strategy: HotSwapStrategy.immediate,
       child: MaterialApp(
         title: 'Flutter Demo',
