@@ -17,9 +17,6 @@ jobs:
       issues: write
       discussions: write
       actions: write
-      packages: write
-      id-token: write
-      pull-requests: write
       
     steps:
     - name: Checkout repository
