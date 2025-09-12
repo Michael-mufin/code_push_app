@@ -29,9 +29,9 @@ jobs:
         cd hot_update
         flutter pub get
         
-    - name: Install dart_eval CLI
+    - name: Install dart_eval
       run: |
-        dart pub global activate dart_eval_cli
+        dart pub global activate dart_eval
         
     - name: Compile hot update
       run: |
