@@ -7,7 +7,7 @@ Widget scaffoldUpdate(
   return Scaffold(
     appBar: AppBar(
       title: const Text("Time counter"),
-      backgroundColor: Colors.deepPurple,
+      backgroundColor: Colors.yellow,
     ),
     body: Center(
       child: Column(
