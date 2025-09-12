@@ -1,6 +1,7 @@
 import 'package:dart_eval/dart_eval_bridge.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_eval/flutter_eval.dart';
+import 'package:flutter_eval/security.dart';
 import 'package:flutter_eval/widgets.dart';
 
 void main() {
@@ -19,6 +20,7 @@ class MyApp extends StatelessWidget {
       // or from local files/Flutter assets using file:// and asset:// respectively.
       uri: 'https://api.allorigins.win/raw?url=https://github.com/Michael-mufin/code_push_app/releases/download/hot-update/hot_update.evc',
       strategy: HotSwapStrategy.immediate,
+      permissions: [AssetPermission.any,NetworkPermission.any],
       child: MaterialApp(
         title: 'Flutter Demo',
         theme: ThemeData(
