@@ -48,7 +48,7 @@ jobs:
     - name: Create Release
       uses: softprops/action-gh-release@v1
       with:
-        tag_name: hot-update-${{ github.run_number }}
+        tag_name: hot-update
         name: Hot Update ${{ github.run_number }}
         body: |
           ## Hot Update Release
